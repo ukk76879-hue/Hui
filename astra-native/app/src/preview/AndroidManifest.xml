@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Preview flavor only: Ethereal Optical design-system showcase. No launcher entry, not linked from the app.
+       Open with: adb shell am start -n com.grit.app.nativepreview/com.grit.app.nativepreview.showcase.OpticalShowcaseActivity
+       For the Deep theme pass the boolean extra dark=true (am start option "ez dark true"). -->
+  <application>
+    <activity
+        android:name="com.grit.app.nativepreview.showcase.OpticalShowcaseActivity"
+        android:exported="true"
+        android:excludeFromRecents="true"
+        android:theme="@style/AppTheme"/>
+  </application>
+</manifest>

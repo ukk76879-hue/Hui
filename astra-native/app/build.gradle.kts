@@ -73,6 +73,7 @@ android {
                 t.systemProperty("roborazzi.test.record", "true")
                 t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 t.maxHeapSize = "3g"   // native-graphics capture of full-window bitmaps exceeds the default heap
+                t.outputs.upToDateWhen { false }   // images are written outside Gradle's tracked outputs: always re-capture
                 t.systemProperty("astra.screenshots.dir", rootProject.file("screenshots/$shots").absolutePath)
             }
         }
