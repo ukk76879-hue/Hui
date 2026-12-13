@@ -1,0 +1,56 @@
+Astra 2.3.11 · Check-in feedback
+Production APK · com.grit.app · version code 241 · Android 8+
+SHA-256  19d17ad3e6c435fc107260b10a31edd66d852f545796cf35382e4e8871075aba
+Signing certificate SHA-256  6838b82ee024b46f67277aed44d2116ea870a49b466e5e1796143f88fff23ad4
+
+The standalone APK passed signature, alignment and integrity checks. Its package name, permissions and signing certificate match Astra 2.3.10.
+The release includes the check-in button animation and the particle overlay. No changes to the database, permissions, Shield or notifications.
+
+Source revision 395f2db1eb00dc280294bd7d954bf4645dac601b plus Astra-2.3.9-Shield.patch, Astra-2.3.10-Repeats.patch and Astra-2.3.11-Feedback.patch applied in order.
+
+Robolectric on Android 14 with Compose simulated ten check-ins. For each press the test measured button compression and rebound, checked one visible confetti layer, then checked it disappeared. Undo kept the layer hidden. With reduced motion, the count advanced without compression or confetti. Physical device testing was unavailable.
+
+Production debug · 43 passed, 0 failed, 0 skipped
+AppRegressionTest · fullRegression
+CheckInFeedbackTest · tenTapsPulseTheButtonAndDisplayOneParticleLayerEach
+CheckInFeedbackTest · everyAdvanceCelebratesButUndoLoadingAndTimerTicksAreQuiet
+InteractionTest · buttonEnabledLaterStillClicks
+InteractionTest · clicksReachControls
+LogicParityTest · summariesStatusesCalendarAndToday
+LogicParityTest · todayKeyAndFormatting
+LogicParityTest · validation
+LogicParityTest · reminders
+LogicParityTest · timerLifecycle
+LogicParityTest · buildCommitments
+NativeServicesParityTest · deadlineAndLineUseTheSameBudgetWithoutAnActiveUsageEvent
+NativeServicesParityTest · lockSuspendsAndUnlockRestoresRemainingTime
+NativeServicesParityTest · dailyResetUnlocks
+NativeServicesParityTest · reelsAndShortsBlockedFeedsNot
+NativeServicesParityTest · limitsStoredPerAppAndValidated
+NativeServicesParityTest · extensionInAstraUnlocksOnlyWhenSufficient
+NativeServicesParityTest · switchMarkersRespectedAndIndependent
+NativeServicesParityTest · reelsShortsIndependentOfAppLimits
+NativeServicesParityTest · everyReopenAttemptBlockedWithoutUsageQuery
+NativeServicesParityTest · reconnectKeepsBlocking
+NativeServicesParityTest · rapidSwitchesNoCrossChargeNoStaleBlockOrDuplicateWindow
+NativeServicesParityTest · backGuardAndTrailingRecheck
+NativeServicesParityTest · selectedDestinationAndLiveControlsRequiredForVirtualPlayers
+NativeServicesParityTest · exhaustedAppShowsTimesUpOtherIndependent
+NativeServicesParityTest · webViewDumpImportsDataAndLocalStorage
+NativeServicesParityTest · replacingServiceResumesOnceAndIgnoresLateDetachAndOldQueries
+NativeServicesParityTest · staleNodesNeverTriggerBack
+NativeServicesParityTest · permissionsReported
+NativeServicesParityTest · essentialAppsNotEligible
+NativeServicesParityTest · usageForegroundOnlyAndIndependent
+NativeServicesParityTest · blockAndUsagePersistAcrossRestart
+NativeServicesParityTest · lostWindowAtDeadlineAndPartialUsageAfterRestart
+NativeServicesParityTest · recheckTransientRootSilentNavigationAndPerAppGuard
+NativeServicesParityTest · launcherComponentMatchesInstalledApp
+NativeServicesParityTest · underLimitWarnsAndUnselectedIgnored
+NativeServicesParityTest · legacyImportTransactionalAndIdempotent
+RepeatedCompletionTest · fiveCheckInsWalkFiveStepsAndTheSameButtonRemainsAvailable
+RepeatedCompletionTest · oldDatabaseRetainsCompletionsDurationAndTimerAfterUpgrade
+RepeatedCompletionTest · validationOnlyAffectsCompletionAndKeepsTheExistingDefault
+TimesUpScreenTest · backAlsoGoesHome
+TimesUpScreenTest · timesUpReturnsHome
+TimesUpScreenTest · closesWhenNoLongerBlocked
