@@ -1,0 +1,7 @@
+# Baseline profile (ART AOT for startup + first interactions). Compose, AndroidX and Room ship their
+# own profiles; these rules cover Astra. Regenerate with a Macrobenchmark
+# BaselineProfileRule on a device for a measured, narrower profile.
+HSPLcom/grit/app/nativepreview/**->**(**)**
+HSPLcom/grit/app/**->**(**)**
+Lcom/grit/app/nativepreview/**;
+Lcom/grit/app/**;
