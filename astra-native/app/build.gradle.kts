@@ -64,6 +64,17 @@ android {
         // Robolectric keeps a download lock in user.home; allow redirecting it when HOME is read-only.
         all { t -> System.getenv("ROBOLECTRIC_HOME")?.let { t.systemProperty("user.home", it) }; t.jvmArgs("-XX:+EnableDynamicAgentLoading")
             t.forkEvery = 1   // app singletons (store, DataStore) are per process: one JVM per test class
+            // Screenshot capture (Roborazzi, test-only): opt-in with -Pscreenshots=<set>, e.g. -Pscreenshots=baseline.
+            // Regular test runs exclude it, so the existing suites are unchanged.
+            val shots = project.findProperty("screenshots")?.toString()
+            if (shots == null) t.exclude("com/grit/app/screenshots/**")
+            else {
+                t.filter.includeTestsMatching("com.grit.app.screenshots.*")
+                t.systemProperty("roborazzi.test.record", "true")
+                t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                t.maxHeapSize = "3g"   // native-graphics capture of full-window bitmaps exceeds the default heap
+                t.systemProperty("astra.screenshots.dir", rootProject.file("screenshots/$shots").absolutePath)
+            }
         }
     } }
 }
@@ -103,5 +114,8 @@ dependencies {
     // Whole-app UI regression (Robolectric + Compose UI test).
     testImplementation(platform("androidx.compose:compose-bom:2026.03.01"))
     testImplementation("androidx.compose.ui:ui-test-junit4")
+    // Screenshot capture for visual review (JVM tests only; not packaged in any APK).
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.82.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.82.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")   // test host activity; debug builds only
 }
